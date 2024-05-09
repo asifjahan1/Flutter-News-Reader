@@ -95,119 +95,131 @@ class NewsDetailScreen extends StatelessWidget {
                 color: Colors.black, fontWeight: FontWeight.bold),
           ),
         ),
-        body: Container(
-          height: double.infinity,
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            /*
-            gradient: LinearGradient(colors: [
-              Colors.orange,
-              Colors.amber,
-              Colors.lime,
-              //Colors.lightGreen,
-              Colors.amber,
-              //Colors.lightGreen,
-              Colors.lime,
-              Colors.amber,
-              Colors.orange
-            ]
-
+        body: SingleChildScrollView(
+          child: Container(
+            height: double.infinity,
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              /*
+              gradient: LinearGradient(colors: [
+                Colors.orange,
+                Colors.amber,
+                Colors.lime,
+                //Colors.lightGreen,
+                Colors.amber,
+                //Colors.lightGreen,
+                Colors.lime,
+                Colors.amber,
+                Colors.orange
+              ]
+          
+              ),
+              */
             ),
-            */
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Image.network(
-                  urlToImage,
-                  height: 200,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                ),
-              ), // Display the image
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 10),
-                    Text(
-                      author,
-                      style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.green),
-                    ),
-                    Text(
-                      title,
-                      style: GoogleFonts.roboto(
-                          fontSize: 24, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      description,
-                      style: const TextStyle(fontSize: 18),
-                    ),
-                    //SizedBox(height: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Image.network(
+                    urlToImage,
+                    height: 200,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                ), // Display the image
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: GoogleFonts.roboto(
+                            fontSize: 24, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        'by $author',
+                        style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green),
+                      ),
 
-                    const SizedBox(height: 10),
-                    Text(
-                      url,
-                      style: const TextStyle(fontSize: 10, color: Colors.cyan),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'Published at: $publishedAt',
-                      style: const TextStyle(fontSize: 16, color: Colors.grey),
-                    ),
-                    /*
-                    const SizedBox(height: 20,
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        _launchURL(url); // Function to open the URL
-                      },
-                      child: Text('Read More'),
-                    ),
-                    */
+                      const SizedBox(height: 10),
+                      Text(
+                        'Published at: $publishedAt',
+                        style:
+                            const TextStyle(fontSize: 16, color: Colors.grey),
+                      ),
+                      const SizedBox(height: 10),
 
-                    const SizedBox(
-                      height: 50,
-                    ),
-                    Align(
-                      alignment: Alignment.bottomCenter,
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 16),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            _launchURL(url); // Use the stored URL
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor:
-                                Colors.red, // Set the background color
-                          ),
-                          child: const Text(
-                            'Read More',
-                            style: TextStyle(
-                              color: Colors.white,
+                      Text(
+                        description,
+                        style: const TextStyle(fontSize: 18),
+                      ),
+                      //SizedBox(height: 16),
+                      const SizedBox(height: 10),
+                      GestureDetector(
+                        onTap: () {
+                          _launchURL(url);
+                        },
+                        child: Text(
+                          url,
+                          style:
+                              const TextStyle(fontSize: 15, color: Colors.cyan),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+
+                      /*
+                      const SizedBox(height: 20,
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          _launchURL(url); // Function to open the URL
+                        },
+                        child: Text('Read More'),
+                      ),
+                      */
+
+                      const SizedBox(
+                        height: 30,
+                      ),
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Container(
+                          margin: const EdgeInsets.only(bottom: 16),
+                          child: ElevatedButton(
+                            onPressed: () {
+                              _launchURL(url); // Use the stored URL
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor:
+                                  Colors.red, // Set the background color
+                            ),
+                            child: const Text(
+                              'Read More',
+                              style: TextStyle(
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
 
-              /*
-          Text(
-                'Index: $index', // Display the index
-                style: TextStyle(fontSize: 16),
-              ),
-              */
-            ],
+                /*
+            Text(
+                  'Index: $index', // Display the index
+                  style: TextStyle(fontSize: 16),
+                ),
+                */
+              ],
+            ),
           ),
         ),
       ),

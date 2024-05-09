@@ -200,7 +200,7 @@ class _SearchPageState extends State<SearchPage> {
                                 //Colors.lime,
                                 Colors.white,
                                 //Colors.amber,
-                                Colors.white,
+                                Colors.white70,
                                 //Colors.lime,
                                 //Colors.amber,
                                 //Colors.orange

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 //import 'package:flutter/material.dart';
 import 'package:newspaper_app/screen/homepage.dart';
+import 'package:newspaper_app/screen/welcome_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -30,7 +31,7 @@ class MyApp extends StatelessWidget {
         ),
       ),
       debugShowCheckedModeBanner: false,
-      home: HomePage(),
+      home: WelcomePage(),
     );
   }
 }

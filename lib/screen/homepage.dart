@@ -42,6 +42,15 @@ class _HomePageState extends State<HomePage> {
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
+          leading: IconButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            icon: Icon(
+              Icons.arrow_back_ios,
+              color: Colors.white,
+            ),
+          ),
           shadowColor: Colors.black54,
           actions: [
             Padding(
@@ -166,7 +175,8 @@ class _HomePageState extends State<HomePage> {
                                     fontSize: 30, color: Colors.deepPurple),
                               ),
                               Container(
-                                width: 120,
+                                width: MediaQuery.sizeOf(context).width * 0.3,
+                                height: MediaQuery.sizeOf(context).width * 0.3,
                                 decoration: BoxDecoration(
                                   color: Colors.white.withOpacity(0.3),
                                   border: Border.all(
